@@ -1,0 +1,21 @@
+# Cloned upstream reference repositories (kept local and untouched)
+cond-inn4nanoct/
+resesop/
+generate-data-4-nanoct/
+
+# Datasets and model checkpoints
+data/
+trained-models/
+parallel_beam_nano_ct_dataset/
+fan_beam_nano_ct_dataset/
+
+# Python, test, and OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.egg-info/
+.venv/
+venv/

@@ -1,0 +1,5 @@
+method,mode,target_coverage,empirical_coverage,mean_interval_width,q_hat
+Heuristic ±1σ,pixelwise_marginal,0.9,0.44423828125,0.08320716647209488,1.0
+Split-Conformal (pixelwise),pixelwise_marginal,0.9,0.8958984375,0.2261012714602156,2.7173286472802807
+Split-Conformal (L2 global),l2_global,0.9,0.85,2.3289224836295106,27.989439162331966
+Mondrian-Conformal (eta-stratified),pixelwise_marginal,0.9,0.896484375,0.2265427982738438,

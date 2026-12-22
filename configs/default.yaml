@@ -1,0 +1,65 @@
+# Reproducibility configuration matching Lütjen et al. (2023)
+# "Learning-based approaches for reconstructions with inexact operators in nanoCT applications"
+# (arXiv:2307.10474)
+
+paths:
+  parallel_dataset: "parallel_beam_nano_ct_dataset/experiment#1"
+  fan_dataset: "fan_beam_nano_ct_dataset/experiment#1"
+  data_dir: "data"
+  trained_models_dir: "trained-models"
+  evaluation_dir: "evaluation"
+
+dataset:
+  num_samples: 32095
+  train_fraction: 0.95        # [0, 30490)
+  val_fraction: 0.04          # [30490, 31774)
+  test_fraction: 0.01         # [31774, 32095) -> 321 test samples
+  image_shape: [255, 255]
+  padded_shape: [256, 256]
+  data_range: 1.0
+
+geometry:
+  parallel-beam:
+    experiment_id: "1"
+    R: 127                    # FOV = (2R+1) x (2R+1) = 255 x 255
+    K: 567                    # number of angles
+    P: 181                    # detectors = 2P+1 = 363
+    max_shift_fraction: 0.12
+  fan-beam:
+    experiment_id: "1"
+    R: 127                    # FOV = (2R+1) x (2R+1) = 255 x 255
+    K: 133                    # number of angles
+    P: 361                    # detectors = 2P+1 = 723
+    D_so: 60.96798573975044
+    D_sd: 13443.079261063136
+    max_shift_fraction: 0.12
+
+resesop:
+  tau: 1.00001
+  delta: 0.001
+  rho: 1.0                    # upper bound B on ||x||
+  n_iter: 20
+  two_directions: true
+  non_negative: true
+
+dremel:
+  n_iter: 32
+
+seeds:
+  global: 0
+  motion_simulation: 42
+  network_training: 0
+  mc_uncertainty: 123
+
+evaluation:
+  methods:
+    - "FBP"
+    - "Dremel"
+    - "RESESOP"
+    - "UNet"
+    - "CiNN"
+    - "CiUNet"
+    - "CiNNRes"
+    - "CiUNetRes"
+  fsc_n_shells: 50
+  mc_uq_samples: 20
